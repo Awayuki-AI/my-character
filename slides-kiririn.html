@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>キリリン先生</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color: #5a4636;
+        background: #fff6e8;
+        font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic",
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 12% 18%, #fff 0 70px, transparent 72px),
+          radial-gradient(circle at 88% 12%, #ffe7c2 0 90px, transparent 92px),
+          radial-gradient(circle at 78% 88%, #e7f4d8 0 120px, transparent 122px),
+          linear-gradient(180deg, #fffaf2 0%, #fff1dc 100%);
+      }
+
+      .deck {
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .slide {
+        display: none;
+        height: 100vh;
+        padding: 48px 64px 88px;
+      }
+
+      .slide.active {
+        display: grid;
+        align-content: center;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(48px, 6vw, 84px);
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        color: #c56b45;
+      }
+
+      h2 {
+        font-size: clamp(32px, 4vw, 52px);
+        font-weight: 900;
+        color: #c56b45;
+      }
+
+      .kicker {
+        margin-bottom: 8px;
+        color: #7ea36a;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+
+      .title-slide {
+        grid-template-columns: minmax(280px, 1.1fr) minmax(240px, 0.9fr);
+        gap: 28px;
+        align-items: center;
+      }
+
+      .subtitle {
+        margin-top: 12px;
+        font-size: clamp(20px, 2.4vw, 32px);
+        font-weight: 700;
+        color: #7d624c;
+      }
+
+      .lead {
+        margin-top: 28px;
+        max-width: 16em;
+        padding: 18px 22px;
+        background: rgba(255, 255, 255, 0.72);
+        border-radius: 24px;
+        box-shadow: 0 10px 28px rgba(197, 140, 90, 0.12);
+        font-size: clamp(18px, 2vw, 26px);
+        line-height: 1.75;
+      }
+
+      .portrait {
+        justify-self: center;
+        width: min(100%, 460px);
+        filter: drop-shadow(0 16px 24px rgba(180, 130, 80, 0.16));
+      }
+
+      .portrait img {
+        display: block;
+        width: 100%;
+        height: min(74vh, 760px);
+        object-fit: contain;
+      }
+
+      .flow {
+        display: grid;
+        gap: 14px;
+        margin-top: 28px;
+        max-width: 980px;
+      }
+
+      .flow li {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        list-style: none;
+        margin: 0;
+        padding: 16px 20px;
+        background: rgba(255, 255, 255, 0.78);
+        border-radius: 22px;
+        box-shadow: 0 8px 20px rgba(197, 140, 90, 0.1);
+        font-size: clamp(18px, 2.1vw, 28px);
+        line-height: 1.5;
+      }
+
+      .flow {
+        padding: 0;
+      }
+
+      .num {
+        display: grid;
+        place-items: center;
+        flex: 0 0 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #ffd9a8;
+        color: #c56b45;
+        font-weight: 900;
+      }
+
+      .poses {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .poses img {
+        width: 92px;
+        height: 140px;
+        object-fit: contain;
+        background: rgba(255, 255, 255, 0.55);
+        border-radius: 18px;
+      }
+
+      .two {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 28px;
+        align-items: center;
+        margin-top: 28px;
+      }
+
+      .points {
+        display: grid;
+        gap: 16px;
+      }
+
+      .card {
+        padding: 20px 24px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 24px;
+        box-shadow: 0 8px 20px rgba(197, 140, 90, 0.1);
+        font-size: clamp(18px, 2vw, 26px);
+        line-height: 1.7;
+      }
+
+      .demo {
+        display: grid;
+        place-items: center;
+        min-height: 240px;
+        padding: 28px;
+        background:
+          radial-gradient(circle at 30% 20%, #fff 0 40px, transparent 42px),
+          linear-gradient(160deg, #fff 0%, #ffe8c8 100%);
+        border-radius: 28px;
+        box-shadow: 0 10px 24px rgba(197, 140, 90, 0.12);
+        text-align: center;
+      }
+
+      .demo video {
+        width: 100%;
+        max-height: 46vh;
+        aspect-ratio: 16 / 9;
+        margin-top: 10px;
+        border-radius: 16px;
+        background: #fff6e8;
+        object-fit: contain;
+      }
+
+      .demo a {
+        display: inline-block;
+        margin-top: 10px;
+        color: #5d86b0;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .demo p {
+        color: #7d624c;
+        font-size: 18px;
+      }
+
+      .story {
+        display: grid;
+        gap: 12px;
+        margin-top: 20px;
+        max-width: 980px;
+      }
+
+      .story .card {
+        padding: 14px 22px;
+        font-size: clamp(17px, 1.7vw, 24px);
+        line-height: 1.6;
+      }
+
+      .quote {
+        color: #c56b45;
+        font-weight: 700;
+      }
+
+      .next {
+        background: #fff7df;
+        border: 3px solid #f3d48a;
+      }
+
+      .nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .nav button {
+        border: 0;
+        border-radius: 999px;
+        padding: 8px 16px;
+        background: #fff;
+        color: #c56b45;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(197, 140, 90, 0.16);
+      }
+
+      .dots {
+        display: flex;
+        gap: 8px;
+      }
+
+      .dots button {
+        width: 12px;
+        height: 12px;
+        padding: 0;
+        border-radius: 50%;
+        background: #f3d2b0;
+        box-shadow: none;
+      }
+
+      .dots button[aria-current="true"] {
+        background: #c56b45;
+      }
+
+      @media (max-width: 860px) {
+        .slide {
+          padding: 28px 20px 84px;
+          overflow: auto;
+        }
+
+        .title-slide,
+        .two {
+          grid-template-columns: 1fr;
+        }
+
+        .portrait img {
+          height: 42vh;
+        }
+
+        .lead {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck">
+      <section class="slide title-slide active" data-title="キリリン先生">
+        <div>
+          <p class="kicker">MY CHARACTER</p>
+          <h1>キリリン先生</h1>
+          <p class="subtitle">声で話せる、わたしだけのキャラクター</p>
+          <p class="lead">
+            キリンの先生。前世はキリンだと思っています。高いところから、せかさず見守ります。
+          </p>
+        </div>
+        <div class="portrait">
+          <img src="images/character.png" alt="キリリン先生" />
+        </div>
+      </section>
+
+      <section class="slide">
+        <div>
+          <p class="kicker">つくりかた</p>
+          <h2>どうやって作ったか</h2>
+          <ol class="flow">
+            <li>
+              <span class="num">1</span>
+              <span>character.md（性格と決まりごと）</span>
+            </li>
+            <li>
+              <span class="num">2</span>
+              <span>ポーズ画像9枚（normal / smile / think × 口の開き3段階）</span>
+            </li>
+            <li>
+              <span class="num">3</span>
+              <span>Gemini Live で会話</span>
+            </li>
+            <li>
+              <span class="num">4</span>
+              <span>ElevenLabs Voice Design でオリジナルの声</span>
+            </li>
+          </ol>
+          <div class="poses" aria-hidden="true">
+            <img src="images/normal.png" alt="" />
+            <img src="images/smile.png" alt="" />
+            <img src="images/think.png" alt="" />
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div>
+          <p class="kicker">ここが楽しい</p>
+          <h2>工夫した点とデモ</h2>
+          <div class="two">
+            <div class="points">
+              <p class="card">ポーズが、返事の内容に合わせて変わります。</p>
+              <p class="card">声の大きさに合わせて、口の画像が切り替わります。</p>
+            </div>
+            <div class="demo">
+              <p>話している様子</p>
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="images/character.png"
+                src="demo/kiririn-demo.mp4"
+              >
+                <a href="demo/kiririn-demo.mp4">デモ動画はこちら</a>
+              </video>
+              <a href="demo/kiririn-demo.mp4">大きい画面で見る</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div>
+          <p class="kicker">ふりかえり</p>
+          <h2>苦労した点とこれから</h2>
+          <div class="story">
+            <p class="card">
+              声の冒頭が切れて、<span class="quote">「焦らなくていいんだよ」</span>が
+              <span class="quote">「らなくていいんだよ」</span>になることがありました。
+            </p>
+            <p class="card">
+              各文の再生前に短いバッファを入れ、読み上げのモデルも変えたことで、冒頭の音が残るようになりました。
+            </p>
+            <p class="card">
+              ElevenLabsの日本語読み上げでは漢字の読み間違いが多く、読み上げ用にひらがな表記の文章を用意する工夫をしました。それでも完全には直らず、AIの日本語の弱さと向き合うことになりました。
+            </p>
+            <p class="card next">
+              これから第4回で、話せるだけでなく「仕事をさせる」発展をします。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="nav" aria-label="スライド">
+      <button type="button" id="prev">まえへ</button>
+      <div class="dots" id="dots"></div>
+      <button type="button" id="next">つぎへ</button>
+    </nav>
+
+    <script>
+      const slides = [...document.querySelectorAll(".slide")];
+      const dots = document.querySelector("#dots");
+      let index = 0;
+
+      slides.forEach((_, slideIndex) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `${slideIndex + 1}枚目`);
+        dot.addEventListener("click", () => show(slideIndex));
+        dots.append(dot);
+      });
+
+      function show(next) {
+        index = (next + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+          slide.classList.toggle("active", slideIndex === index);
+        });
+        [...dots.children].forEach((dot, dotIndex) => {
+          dot.setAttribute("aria-current", dotIndex === index ? "true" : "false");
+        });
+      }
+
+      document.querySelector("#prev").addEventListener("click", () => show(index - 1));
+      document.querySelector("#next").addEventListener("click", () => show(index + 1));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" || event.key === "PageDown") show(index + 1);
+        if (event.key === "ArrowLeft" || event.key === "PageUp") show(index - 1);
+      });
+      show(0);
+    </script>
+  </body>
+</html>
